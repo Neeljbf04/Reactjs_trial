@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Quarterly Earnings — RevealJS</title>
+
+  <!-- Reveal core (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4/dist/theme/solarized.css" id="theme">
+
+  <!-- Highlight.js for code highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+
+  <!-- KaTeX styles for math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Slight custom styling for presenter notes / code */
+    pre code { font-size: 0.9rem; }
+    .email { font-weight: 600; color: #003366; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title slide -->
+      <section>
+        <h1>Quarterly Earnings Report</h1>
+        <p>Technical Consultant — Modern Presentation Demo</p>
+        <p class="email">Contact: 24f1001985@ds.study.iitm.ac.in</p>
+        <aside class="notes">
+          <strong>Notes:</strong> Quick intro — mention the goals of the presentation and that technical appendix is available.
+        </aside>
+      </section>
+
+      <!-- Markdown slide (shows Reveal's markdown plugin usage) -->
+      <section data-markdown>
+        <script type="text/template">
+## Executive Summary (Markdown slide)
+
+- Revenue growth: **Q→Q** increase
+- Cost initiatives are ongoing
+- Next steps:
+  1. Validate forecasts
+  2. Finalize guidance
+  3. Release investor letter
+
+> Contact: 24f1001985@ds.study.iitm.ac.in
+        </script>
+        <aside class="notes">
+          Explain the high-level items, call out the email again for follow-up questions.
+        </aside>
+      </section>
+
+      <!-- Slide with fragments (animated elements) -->
+      <section>
+        <h2>Highlights</h2>
+        <ul>
+          <li class="fragment">Revenue: $X million — strong growth</li>
+          <li class="fragment">Operating margin: improved by Y bps</li>
+          <li class="fragment">Key risk: market volatility</li>
+        </ul>
+        <aside class="notes">
+          Advance through bullet points to control pacing. Use fragments to animate talking points.
+        </aside>
+      </section>
+
+      <!-- Code sample with syntax highlighting -->
+      <section>
+        <h2>Example: Simple ROI Calculation (Python)</h2>
+        <pre><code class="language-python">
+# ROI = (Gain - Cost) / Cost
+def roi(gain, cost):
+    return (gain - cost) / cost
+
+print("ROI:", roi(120000, 100000))
+        </code></pre>
+        <aside class="notes">
+          Explain the code: basic ROI demo used in appendix computations.
+        </aside>
+      </section>
+
+      <!-- Mathematical formula (KaTeX) -->
+      <section>
+        <h2>Financial Formula</h2>
+        <p>Net Present Value (NPV):</p>
+        <p>
+          $$ \mathrm{NPV} = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t} $$
+        </p>
+        <p>where \(C_t\) are cash flows, \(r\) is discount rate.</p>
+        <aside class="notes">
+          Use this slide when discussing discount rates and forecast assumptions.
+        </aside>
+      </section>
+
+      <!-- Slide showing fragments inside code-block and multi-fragment content -->
+      <section>
+        <h2>Scenario Walkthrough</h2>
+        <p class="fragment">Base case: flat growth</p>
+        <p class="fragment">Upside: accelerated adoption</p>
+        <p class="fragment">Downside: reduced demand</p>
+
+        <pre><code class="language-javascript fragment">
+/* Monte Carlo sample stub */
+function simulate(tf, runs) {
+  // simulate returns array of npv samples
+  return Array.from({length: runs}).map(_ => Math.random() * tf);
+}
+        </code></pre>
+        <aside class="notes">
+          Reveal fragments allow you to step through scenario items then show the code sample.
+        </aside>
+      </section>
+
+      <!-- Closing slide -->
+      <section>
+        <h2>Thank you</h2>
+        <p>Questions? Reach out: <span class="email">24f1001985@ds.study.iitm.ac.in</span></p>
+        <aside class="notes">
+          End with Q&A and next meeting scheduling.
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal and plugins (CDN) -->
+  <script src="https://unpkg.com/reveal.js@4/dist/reveal.js"></script>
+
+  <!-- Reveal plugins: markdown, highlight, notes, math (KaTeX) -->
+  <script src="https://unpkg.com/reveal.js@4/plugin/markdown/markdown.js"></script>
+  <script src="https://unpkg.com/reveal.js@4/plugin/highlight/highlight.js"></script>
+  <script src="https://unpkg.com/reveal.js@4/plugin/notes/notes.js"></script>
+
+  <!-- KaTeX and Reveal math plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://unpkg.com/reveal.js@4/plugin/math/math.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ],
+      // highlight.js integration
+      highlight: {
+        // optional: languages can be loaded automatically by highlight.js
+      },
+      math: {
+        // math plugin will use KaTeX from CDN loaded above
+        katex: window.katex
+      }
+    });
+  </script>
+</body>
+</html>
